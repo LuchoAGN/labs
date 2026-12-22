@@ -131,6 +131,32 @@ def simplify(points, tolerance=2.0):
     return simplify(points[: far + 1], tolerance)[:-1] + simplify(points[far:], tolerance)
 
 
+def join_rings(pieces):
+    """Une trozos de orilla por sus extremos hasta cerrar cada contorno."""
+    pending, rings = [list(p) for p in pieces], []
+    while pending:
+        ring = pending.pop()
+        while ring[0] != ring[-1]:
+            piece = next((p for p in pending if ring[-1] in (p[0], p[-1])), None)
+            if piece is None:
+                break  # contorno incompleto: se descarta
+            pending.remove(piece)
+            ring += (piece if piece[0] == ring[-1] else piece[::-1])[1:]
+        if ring[0] == ring[-1]:
+            rings.append(ring)
+    return rings
+
+
+def outlines(element):
+    if "geometry" in element:
+        return [[(p["lon"], p["lat"]) for p in element["geometry"]]]
+    return join_rings(
+        [(p["lon"], p["lat"]) for p in m["geometry"]]
+        for m in element.get("members", [])
+        if m.get("role") == "outer" and "geometry" in m
+    )
+
+
 def flat(points):
     return [value for point in points for value in point]
 
@@ -164,12 +190,9 @@ def main(roads_file, water_file, target):
 
     areas, lines = [], []
     for e in water:
-        rings = [e["geometry"]] if "geometry" in e else [
-            m["geometry"] for m in e.get("members", []) if m.get("role") == "outer" and "geometry" in m
-        ]
         kind = "park" if e["tags"].get("leisure") == "park" else "water"
-        for ring in rings:
-            shape = flat(simplify([project(p["lon"], p["lat"]) for p in ring if p]))
+        for ring in outlines(e):
+            shape = flat(simplify([project(*point) for point in ring]))
             (lines if "waterway" in e["tags"] else areas).append([kind, shape])
 
     graph = {
