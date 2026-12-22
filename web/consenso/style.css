@@ -150,7 +150,6 @@ button:disabled { opacity: 0.45; cursor: default; }
 
 @media (max-width: 860px) {
   .lab, .notes { grid-template-columns: minmax(0, 1fr); }
-  .time { grid-row: 2; }
   .node { width: 23%; }
 }
 
