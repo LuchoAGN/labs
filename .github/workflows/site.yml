@@ -35,7 +35,9 @@ jobs:
       - name: Pruebas de Python
         env:
           PYTHONPATH: python
-        run: python -m unittest discover -s python/tests
+        run: |
+          pip install --quiet pandas==3.0.2
+          python -m unittest discover -s python/tests
       - name: Construir
         run: ./scripts/build.sh
       - uses: actions/upload-pages-artifact@v5

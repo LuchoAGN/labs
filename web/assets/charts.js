@@ -63,7 +63,7 @@ export function lineChart(box, { height = 220, format = compact, label }) {
     }
     const n = data.labels.length;
     if (!n) return;
-    const shown = n === 1 ? [0] : [0, Math.floor((n - 1) / 2), n - 1];
+    const shown = n === 1 ? [0] : width() < 420 ? [0, n - 1] : [0, Math.floor((n - 1) / 2), n - 1];
     [...new Set(shown)].forEach((i) => {
       const anchor = i === 0 ? "start" : i === n - 1 ? "end" : "middle";
       root.append(svg("text", { x: x(i), y: height - 4, "text-anchor": anchor }, data.labels[i]));

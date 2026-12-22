@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'" />
+    <title>Analista de bolsillo | Luis Garcia</title>
+    <meta name="description" content="Suelta un CSV y obtén gráficas y hallazgos con Python y pandas. El archivo no sale de tu equipo." />
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../assets/base.css" />
+    <link rel="stylesheet" href="../assets/charts.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" type="module"></script>
+  </head>
+  <body>
+    <header class="wrap top">
+      <a href="../">Labs</a>
+      <a href="https://github.com/LuchoAGN/labs/blob/main/python/analista.py">Código en GitHub</a>
+    </header>
+
+    <main class="wrap">
+      <h1>Analista de bolsillo</h1>
+      <p class="lead">Suelta un CSV y mira qué esconde. El análisis ocurre en tu navegador: el archivo no se sube a ningún lado.</p>
+
+      <section id="drop" class="drop" aria-label="Elegir datos">
+        <p id="status" class="status" aria-live="polite">Arrastra un CSV hasta aquí o elige una opción.</p>
+        <div class="actions">
+          <button id="example" class="btn primary" type="button">Probar con un ejemplo</button>
+          <button id="choose" class="btn" type="button">Elegir un CSV</button>
+          <input id="file" type="file" accept=".csv,.tsv,.txt,text/csv" hidden />
+        </div>
+        <p class="hint">La primera vez descarga Python y pandas; puede tardar según tu conexión.</p>
+      </section>
+
+      <div id="result" hidden>
+        <h2 id="title" tabindex="-1"></h2>
+        <dl class="stats">
+          <div><dt>Filas</dt><dd id="rows"></dd></div>
+          <div><dt>Columnas</dt><dd id="columns"></dd></div>
+          <div><dt>Celdas vacías</dt><dd id="missing"></dd></div>
+        </dl>
+
+        <section>
+          <h2>Qué encontré</h2>
+          <ul id="findings"></ul>
+        </section>
+
+        <section id="explorer">
+          <h2>Explora</h2>
+          <form id="controls">
+            <label>Medida <select id="measure" class="select"></select></label>
+            <label>Cálculo
+              <select id="how" class="select"><option value="sum">Suma</option><option value="mean">Promedio</option></select>
+            </label>
+            <label>Fecha <select id="date" class="select"></select></label>
+            <label>Grupo <select id="group" class="select"></select></label>
+          </form>
+          <div class="views">
+            <figure id="time" class="panel">
+              <figcaption id="time-title"></figcaption>
+              <div id="line"></div>
+              <p id="partial" class="hint"></p>
+              <details><summary>Ver en tabla</summary><div id="time-table"></div></details>
+            </figure>
+            <figure id="groups" class="panel">
+              <figcaption id="groups-title"></figcaption>
+              <div id="bars"></div>
+            </figure>
+          </div>
+        </section>
+
+        <section>
+          <h2>Cómo leí tus columnas</h2>
+          <div id="schema" class="panel"></div>
+        </section>
+      </div>
+
+      <section class="notes">
+        <div>
+          <h2>Qué busca</h2>
+          <ul class="plain">
+            <li>Filas repetidas y columnas con huecos.</li>
+            <li>Periodos muy por encima de lo habitual.</li>
+            <li>Grupos que concentran el total.</li>
+            <li>Medidas que suben o bajan juntas.</li>
+            <li>Valores tan extremos que parecen errores.</li>
+          </ul>
+        </div>
+        <div>
+          <h2>Cómo está hecho</h2>
+          <p>Es Python con pandas, y corre en un hilo aparte de tu navegador. No usa inteligencia artificial: cada hallazgo sale de una regla escrita en el código. Los datos del ejemplo son inventados y traen problemas a propósito; las pruebas comprueban que los encuentre.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer><div class="wrap">Hecho por <a href="https://luchoagn.com">Luis Garcia</a></div></footer>
+  </body>
+</html>

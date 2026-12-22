@@ -9,6 +9,7 @@ Experimentos interactivos de backend que corren en el navegador.
 | [Consenso en vivo](https://luchoagn.github.io/labs/consenso/) | Apagar servidores, partir la red y ver cómo se recupera el clúster | Go, WebAssembly, Raft |
 | [¿Aguanta tu API?](https://luchoagn.github.io/labs/aguanta/) | Lanzar una oleada de tráfico y elegir caché, límites, colas y reintentos | Go, WebAssembly, simulación |
 | [Rutas de Montería](https://luchoagn.github.io/labs/rutas/) | Optimizar entregas sobre las calles reales de la ciudad | Python, Dijkstra, recocido simulado |
+| [Analista de bolsillo](https://luchoagn.github.io/labs/analista/) | Soltar un CSV y ver qué esconde | Python, pandas |
 
 ## Consenso en vivo
 
@@ -36,6 +37,15 @@ Reparte hasta 40 entregas entre uno y tres repartidores, y reduce los kilómetro
 - **Recocido simulado en lugar de una solución exacta.** Con 40 entregas no se pueden probar todas las opciones. En casos de siete entregas las pruebas sí las recorren todas, y el resultado coincide.
 - **Python en un hilo aparte.** Pyodide se descarga de jsDelivr y corre en un Web Worker, así el mapa no se congela.
 
+## Analista de bolsillo
+
+Lee un CSV desconocido, deduce sus columnas y muestra hallazgos y gráficas.
+
+- **El archivo no sale del equipo.** Python y pandas se descargan al navegador; los datos nunca se envían.
+- **Reglas, no inteligencia artificial.** Cada hallazgo tiene un umbral explícito en `python/analista.py`. Si los datos no alcanzan, no se afirma nada.
+- **Formatos de aquí.** Entiende `1.234,56`, `$`, fechas día/mes/año y archivos de Excel separados por punto y coma, y no confunde códigos como `00123` con números.
+- **Las pruebas esconden problemas.** El ejemplo trae duplicados, huecos y un valor mal escrito; se comprueba que aparezcan todos, y que unos datos parejos no generen hallazgos.
+
 ## Estructura
 
 ```text
@@ -53,6 +63,7 @@ Requiere Go 1.27 y Python 3.12 o posterior.
 
 ```sh
 go test ./internal/...
+pip install pandas==3.0.2
 PYTHONPATH=python python3 -m unittest discover -s python/tests
 ./scripts/build.sh
 python3 -m http.server -d dist

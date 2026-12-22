@@ -133,6 +133,7 @@ function paint(time = performance.now()) {
     drawStreets(t, ratio);
   }
   ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.clearRect(0, 0, pixels, pixels);
   ctx.drawImage(base, 0, 0);
   ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
   ctx.lineCap = ctx.lineJoin = "round";
@@ -244,7 +245,11 @@ async function solve() {
   $("solve").disabled = true;
   say("Probando 200.000 cambios: mover entregas, intercambiarlas y dar la vuelta a tramos.");
   while (!plan.finished) {
-    const next = await python("improve", ITERATIONS / BATCHES);
+    // Una pausa mínima para que se vea cómo cambian las rutas.
+    const [next] = await Promise.all([
+      python("improve", ITERATIONS / BATCHES),
+      new Promise((done) => setTimeout(done, calm.matches ? 0 : 60)),
+    ]);
     if (mine !== turn) return;
     history.push(next.total / 1000);
     plot();
