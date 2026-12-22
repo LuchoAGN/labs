@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'" />
+    <title>¿Aguanta tu API? | Luis Garcia</title>
+    <meta name="description" content="Lanza una oleada de tráfico contra una API simulada y decide qué defensas la mantienen en pie. Hecho en Go, corre en tu navegador." />
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../assets/base.css" />
+    <link rel="stylesheet" href="../assets/charts.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="../assets/wasm_exec.js" defer></script>
+    <script src="app.js" type="module"></script>
+  </head>
+  <body>
+    <header class="wrap top">
+      <a href="../">Labs</a>
+      <a href="https://github.com/LuchoAGN/labs/tree/main/internal/load">Código en GitHub</a>
+    </header>
+
+    <main class="wrap">
+      <h1>¿Aguanta tu API?</h1>
+      <p class="lead">Tienes un servidor y una base de datos. Lanza una oleada sin tocar nada, mira qué se rompe y decide cómo defenderla.</p>
+
+      <section class="panel stage" aria-label="Estado de la API">
+        <div class="labels">
+          <p>En espera <b id="waiting">0</b></p>
+          <p>Servidores <b id="busy">0 de 40</b></p>
+          <p>Base de datos <b id="db">0 de 50</b></p>
+        </div>
+        <canvas id="flow" aria-hidden="true"></canvas>
+        <p class="keys cells">
+          <span><i class="live"></i> Peticiones en curso</span>
+          <span><i class="lost"></i> Trabajo para clientes que ya se fueron</span>
+        </p>
+      </section>
+
+      <div class="main">
+        <section>
+          <p id="status" class="status" aria-live="polite">Cargando la simulación…</p>
+          <button id="wave" class="btn primary" type="button" disabled>Lanzar oleada</button>
+          <button id="reset" class="btn" type="button" disabled>Empezar de nuevo</button>
+          <p id="score" class="score" aria-live="polite"></p>
+
+          <form id="controls">
+            <label class="range">Tráfico normal <output id="traffic-out">120 por segundo</output>
+              <input id="traffic" type="range" min="40" max="1200" step="20" value="120" />
+            </label>
+            <label class="range">Servidores <output id="servers-out">1</output>
+              <input id="servers" type="range" min="1" max="6" value="1" />
+            </label>
+            <label class="toggle"><input type="checkbox" id="cache" /><span><b>Caché</b> El 80 % de las lecturas no toca la base de datos</span></label>
+            <label class="toggle"><input type="checkbox" id="boundedQueue" /><span><b>Cola acotada</b> Si hay demasiada espera, responde que no enseguida</span></label>
+            <label class="toggle"><input type="checkbox" id="rateLimit" /><span><b>Límite de peticiones</b> Admite 200 por segundo por servidor</span></label>
+            <label class="toggle"><input type="checkbox" id="backoff" /><span><b>Reintentos con calma</b> Los clientes esperan cada vez más antes de insistir</span></label>
+          </form>
+        </section>
+
+        <section>
+          <dl class="stats">
+            <div><dt>Respuestas correctas</dt><dd id="ok">0</dd><dd class="unit">por segundo</dd></div>
+            <div><dt>Fallidas</dt><dd id="failed">0</dd><dd class="unit">por segundo</dd></div>
+            <div><dt>Latencia p95</dt><dd id="p95">0</dd><dd class="unit">milisegundos</dd></div>
+          </dl>
+          <h2>Último minuto</h2>
+          <p class="keys"><span><i style="background: var(--s1)"></i> Peticiones recibidas</span><span><i style="background: var(--s3)"></i> Respuestas correctas</span></p>
+          <div id="chart"></div>
+          <details>
+            <summary>Ver los datos en una tabla</summary>
+            <div id="data"></div>
+          </details>
+        </section>
+      </div>
+
+      <section class="notes">
+        <div>
+          <h2>Tres experimentos</h2>
+          <ol class="steps">
+            <li>Lanza una oleada sin defensas. El tráfico vuelve a la normalidad, pero la API no: los reintentos la mantienen ahogada.</li>
+            <li>Empieza de nuevo, sube a seis servidores y repite. Casi nada cambia, porque el cuello de botella es la base de datos.</li>
+            <li>Busca la combinación más barata que atienda la oleada completa.</li>
+          </ol>
+        </div>
+        <div>
+          <h2>Cómo está hecho</h2>
+          <p>Es un simulador en Go compilado a WebAssembly. Cada petición ocupa un turno, consulta la base de datos, vence a los dos segundos y se reintenta hasta tres veces. Los tiempos son de un modelo simplificado, no de un sistema real, pero el colapso y la recuperación surgen solos de esas reglas.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer><div class="wrap">Hecho por <a href="https://luchoagn.com">Luis Garcia</a></div></footer>
+  </body>
+</html>

@@ -136,20 +136,8 @@ button:disabled { opacity: 0.45; cursor: default; }
 .events { height: 8.2em; margin-top: 0.4rem; overflow: hidden; color: var(--muted); }
 .events li:first-child { color: var(--text); }
 
-.notes {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2rem;
-  margin-top: 3.5rem;
-}
-.notes h2 { font-size: 1.3rem; margin-bottom: 0.6rem; }
-.notes p, .notes li { color: var(--muted); }
-.steps { counter-reset: step; display: grid; gap: 0.7rem; }
-.steps li { counter-increment: step; display: grid; grid-template-columns: 1.6rem 1fr; }
-.steps li::before { content: counter(step); color: var(--accent); font-weight: 700; }
-
 @media (max-width: 860px) {
-  .lab, .notes { grid-template-columns: minmax(0, 1fr); }
+  .lab { grid-template-columns: minmax(0, 1fr); }
   .node { width: 23%; }
 }
 

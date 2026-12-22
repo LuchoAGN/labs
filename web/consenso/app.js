@@ -1,3 +1,5 @@
+import { loadGo, randomSeed } from "../assets/wasm.js";
+
 const ROLES = ["follower", "candidate", "leader"];
 const LABELS = { follower: "Seguidor", candidate: "Candidato", leader: "Líder", off: "Apagado" };
 const HUES = [48, 200, 145, 325, 25, 265];
@@ -239,7 +241,7 @@ function showPause() {
 }
 
 function restart() {
-  raft.reset(crypto.getRandomValues(new Uint32Array(1))[0] >>> 1);
+  raft.reset(randomSeed());
   writes = 0;
   greeted = false;
   pending = 0;
@@ -275,12 +277,7 @@ function connect() {
 }
 
 async function start() {
-  const go = new Go();
-  const response = await fetch("consenso.wasm");
-  if (!response.ok) throw new Error(`consenso.wasm respondió ${response.status}`);
-  const { instance } = await WebAssembly.instantiate(await response.arrayBuffer(), go.importObject);
-  go.run(instance);
-  raft = globalThis.consenso;
+  raft = await loadGo("consenso.wasm", "consenso");
 
   connect();
   restart();

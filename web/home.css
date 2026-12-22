@@ -1,9 +1,9 @@
 main { padding-block: clamp(2rem, 8vh, 6rem); }
 
+.labs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 1.2rem; margin-top: 2.5rem; }
+
 .lab {
   display: block;
-  max-width: 640px;
-  margin-top: 2.5rem;
   padding: 1.6rem;
   border: 1px solid var(--line);
   border-radius: var(--radius);
