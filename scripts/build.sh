@@ -5,6 +5,8 @@ cd "$(dirname "$0")/.."
 
 rm -rf dist
 cp -R web dist
+mkdir dist/python
+cp python/*.py dist/python/
 cp "$(go env GOROOT)/lib/wasm/wasm_exec.js" dist/assets/
 
 for dir in cmd/*/; do

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self'; object-src 'none'; base-uri 'none'" />
+    <title>Rutas de Montería | Luis Garcia</title>
+    <meta name="description" content="Optimiza entregas sobre las calles reales de Montería. Hecho en Python, corre en tu navegador." />
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../assets/base.css" />
+    <link rel="stylesheet" href="../assets/charts.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" type="module"></script>
+  </head>
+  <body>
+    <header class="wrap top">
+      <a href="../">Labs</a>
+      <a href="https://github.com/LuchoAGN/labs/blob/main/python/rutas.py">Código en GitHub</a>
+    </header>
+
+    <main class="wrap">
+      <h1>Rutas de Montería</h1>
+      <p class="lead">Los pedidos llegan en desorden y cada repartidor toma el siguiente. Optimiza el reparto y mira cuántos kilómetros sobraban.</p>
+
+      <div class="lab">
+        <section class="panel map" aria-label="Mapa de entregas">
+          <canvas id="map" role="img" aria-label="Mapa de Montería con las entregas y las rutas"></canvas>
+          <p id="loading">Cargando las calles…</p>
+          <p class="credit">© colaboradores de <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></p>
+        </section>
+
+        <section class="side">
+          <p id="status" class="status" aria-live="polite">Preparando el mapa…</p>
+          <div class="actions">
+            <button id="solve" class="btn primary" type="button" disabled>Optimizar rutas</button>
+            <button id="fresh" class="btn" type="button" disabled>Otros pedidos</button>
+          </div>
+
+          <label class="range">Entregas <output id="count-out">24</output>
+            <input id="count" type="range" min="5" max="40" value="24" disabled />
+          </label>
+          <label class="range">Repartidores <output id="couriers-out">3</output>
+            <input id="couriers" type="range" min="1" max="3" value="3" disabled />
+          </label>
+
+          <dl class="stats">
+            <div><dt>En orden de llegada</dt><dd id="before">0</dd><dd class="unit">kilómetros</dd></div>
+            <div><dt>Con este plan</dt><dd id="now">0</dd><dd class="unit">kilómetros</dd></div>
+            <div><dt>Ahorro</dt><dd id="saved">0 %</dd></div>
+          </dl>
+
+          <h2>Quién lleva qué</h2>
+          <ul id="team"></ul>
+
+          <h2>La búsqueda</h2>
+          <div id="chart"></div>
+        </section>
+      </div>
+
+      <section class="notes">
+        <div>
+          <h2>Tres experimentos</h2>
+          <ol class="steps">
+            <li>Optimiza y mira el mapa: al principio las rutas empeoran a ratos. Es a propósito, para no quedarse con la primera idea aceptable.</li>
+            <li>Toca una calle para añadir una entrega, o una entrega para quitarla.</li>
+            <li>Baja a un repartidor. El total de kilómetros suele bajar, pero una sola persona hace todo el recorrido.</li>
+          </ol>
+        </div>
+        <div>
+          <h2>Cómo está hecho</h2>
+          <p>Es Python con la biblioteca estándar. Dijkstra mide el camino más corto por 7.410 cruces, con sus sentidos únicos, y el recocido simulado decide el reparto. En casos pequeños, las pruebas lo comparan con la solución exacta. No considera tráfico ni giros prohibidos, y los pedidos son inventados.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer><div class="wrap">Hecho por <a href="https://luchoagn.com">Luis Garcia</a></div></footer>
+  </body>
+</html>

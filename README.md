@@ -8,6 +8,7 @@ Experimentos interactivos de backend que corren en el navegador.
 | --- | --- | --- |
 | [Consenso en vivo](https://luchoagn.github.io/labs/consenso/) | Apagar servidores, partir la red y ver cómo se recupera el clúster | Go, WebAssembly, Raft |
 | [¿Aguanta tu API?](https://luchoagn.github.io/labs/aguanta/) | Lanzar una oleada de tráfico y elegir caché, límites, colas y reintentos | Go, WebAssembly, simulación |
+| [Rutas de Montería](https://luchoagn.github.io/labs/rutas/) | Optimizar entregas sobre las calles reales de la ciudad | Python, Dijkstra, recocido simulado |
 
 ## Consenso en vivo
 
@@ -27,21 +28,32 @@ Simulador de una API con servidores, una base de datos y clientes que reintentan
 - **Las lecciones son pruebas.** Comprueban que seis servidores no salvan a una base de datos saturada y que una cola acotada o un límite sí permiten recuperarse.
 - **Es un modelo.** Los tiempos y capacidades son fijos y simplificados; sirve para entender el comportamiento, no para dimensionar un sistema real.
 
+## Rutas de Montería
+
+Reparte hasta 40 entregas entre uno y tres repartidores, y reduce los kilómetros totales.
+
+- **Calles reales.** `tools/monteria.py` convierte OpenStreetMap en un grafo de 7.410 cruces que respeta los sentidos únicos. No incluye tráfico ni giros prohibidos.
+- **Recocido simulado en lugar de una solución exacta.** Con 40 entregas no se pueden probar todas las opciones. En casos de siete entregas las pruebas sí las recorren todas, y el resultado coincide.
+- **Python en un hilo aparte.** Pyodide se descarga de jsDelivr y corre en un Web Worker, así el mapa no se congela.
+
 ## Estructura
 
 ```text
 internal/   lógica en Go, sin nada del navegador
-cmd/        conexión de cada lab con JavaScript
+cmd/        conexión de cada lab de Go con JavaScript
+python/     lógica en Python y sus pruebas
+tools/      preparación de los datos del mapa
 web/        páginas, estilos e interfaz
 scripts/    construcción del sitio
 ```
 
 ## Desarrollo
 
-Requiere Go 1.27.
+Requiere Go 1.27 y Python 3.12 o posterior.
 
 ```sh
 go test ./internal/...
+PYTHONPATH=python python3 -m unittest discover -s python/tests
 ./scripts/build.sh
 python3 -m http.server -d dist
 ```
@@ -49,3 +61,5 @@ python3 -m http.server -d dist
 Cada cambio en `main` se prueba y se publica con GitHub Actions.
 
 La tipografía es [Onest](https://github.com/simpals/onest), con licencia SIL OFL 1.1.
+
+Los datos del mapa son © colaboradores de [OpenStreetMap](https://www.openstreetmap.org/copyright), con licencia ODbL 1.0. `web/rutas/monteria.json` se ofrece bajo la misma licencia.

@@ -1,0 +1,20 @@
+.lab { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 2rem; margin-top: 2rem; }
+.map { position: relative; align-self: start; aspect-ratio: 1; overflow: hidden; }
+canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; }
+#loading { position: absolute; inset: 0; display: grid; place-items: center; padding: 2rem; color: var(--muted); text-align: center; }
+.credit { position: absolute; right: 0; bottom: 0; padding: 0.15rem 0.6rem; border-radius: 8px 0 0; background: rgb(11 14 26 / 0.85); color: var(--muted); font-size: 0.78rem; }
+
+.side { min-width: 0; }
+.side h2 { margin-block: 1.5rem 0.5rem; font-size: 1.05rem; }
+.status { min-height: 3.4em; font-size: 1.12rem; text-wrap: pretty; }
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-block: 0.4rem 1rem; }
+
+#team { display: grid; gap: 0.5rem; }
+#team li { display: grid; grid-template-columns: 16px 1fr auto auto; gap: 0.7rem; align-items: center; color: var(--muted); }
+#team i { height: 4px; border-radius: 2px; }
+#team b { color: var(--text); }
+#team span:first-of-type { color: var(--text); }
+
+@media (max-width: 860px) {
+  .lab { grid-template-columns: minmax(0, 1fr); }
+}

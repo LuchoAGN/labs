@@ -27,8 +27,15 @@ jobs:
         run: |
           go vet ./internal/...
           GOOS=js GOARCH=wasm go vet ./cmd/...
-      - name: Pruebas
+      - name: Pruebas de Go
         run: go test ./internal/...
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - name: Pruebas de Python
+        env:
+          PYTHONPATH: python
+        run: python -m unittest discover -s python/tests
       - name: Construir
         run: ./scripts/build.sh
       - uses: actions/upload-pages-artifact@v5

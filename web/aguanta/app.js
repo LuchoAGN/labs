@@ -52,7 +52,7 @@ function record(x) {
   if (samples.length > HISTORY) samples.shift();
   set("ok", number(x.ok));
   set("failed", number(x.rejected + x.timedOut));
-  set("p95", x.ok ? number(x.p95) : "sin datos");
+  set("p95", x.ok ? number(x.p95) : "n/d");
 
   const labels = samples.map((s) => `Segundo ${s.second}`);
   draw({
@@ -111,7 +111,11 @@ const IDLE = "#202842";
 const LIVE = "#338ced";
 const LOST = "#dc3c3d";
 
-function cells(x, y, w, h, columns, total, live, lost) {
+function cells(x, y, w, h, total, live, lost) {
+  // Elige las columnas que dan las celdas más grandes.
+  let columns = 1;
+  const fit = (c) => Math.min(w / c, h / Math.ceil(total / c));
+  for (let c = 2; c <= total; c++) if (fit(c) > fit(columns)) columns = c;
   const rows = Math.ceil(total / columns);
   const step = Math.min(w / columns, h / rows);
   const size = Math.max(1.5, step - Math.min(3, step * 0.25));
@@ -143,7 +147,7 @@ function paint() {
   const columns = Math.floor(unit / cell);
   const capacity = columns * Math.floor(h / cell);
   const shown = Math.min(capacity, view.waiting);
-  ctx.fillStyle = view.waiting > capacity ? LOST : LIVE;
+  ctx.fillStyle = LIVE;
   for (let i = 0; i < shown; i++) {
     ctx.fillRect((i % columns) * cell, h - (Math.floor(i / columns) + 1) * cell, cell - 2, cell - 2);
   }
@@ -164,10 +168,10 @@ function paint() {
   for (let i = 0; i < servers; i++) {
     const bx = left + (i % 3) * (bw + inner);
     const by = Math.floor(i / 3) * (bh + inner);
-    cells(bx, by, bw, bh, bw > bh * 1.2 ? 8 : 5, 40, share(live, i), share(view.wasted, i));
+    cells(bx, by, bw, bh, 40, share(live, i), share(view.wasted, i));
   }
 
-  cells(left + width + gap, 0, unit * 0.9, h, 5, view.dbSlots, view.db, 0);
+  cells(left + width + gap, 0, unit * 0.9, h, view.dbSlots, view.db, 0);
 }
 
 function refresh() {

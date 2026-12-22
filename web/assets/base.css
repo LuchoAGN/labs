@@ -111,3 +111,12 @@ footer {
 @media (max-width: 860px) {
   .notes { grid-template-columns: minmax(0, 1fr); }
 }
+
+.range { display: grid; margin-bottom: 0.4rem; grid-template-columns: 1fr auto; font-weight: 550; }
+.range output { color: var(--muted); font-weight: 400; }
+.range input { grid-column: 1 / -1; width: 100%; height: 30px; margin: 0; accent-color: var(--accent); }
+
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1rem 0 0; }
+.stats dt { color: var(--muted); font-size: 0.93rem; }
+.stats dd { margin: 0; font-size: clamp(1.6rem, 3.6vw, 2.3rem); font-weight: 700; line-height: 1.2; }
+.stats .unit { color: var(--muted); font-size: 0.85rem; font-weight: 400; }
