@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'" />
+    <title>Consenso en vivo | Luis Garcia</title>
+    <meta name="description" content="Apaga servidores, parte la red y mira cómo Raft mantiene de acuerdo a un clúster. Simulación en Go que corre en tu navegador." />
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../assets/base.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="../assets/wasm_exec.js" defer></script>
+    <script src="app.js" type="module"></script>
+  </head>
+  <body>
+    <header class="wrap top">
+      <a href="../">Labs</a>
+      <a href="https://github.com/LuchoAGN/labs/tree/main/internal/raft">Código en GitHub</a>
+    </header>
+
+    <main class="wrap">
+      <h1>Consenso en vivo</h1>
+      <p class="lead">Cinco servidores guardan los mismos datos. Toca uno para apagarlo y mira cómo los demás eligen un líder nuevo sin perder nada.</p>
+
+      <div class="lab">
+        <section class="stage" aria-label="Clúster">
+          <canvas id="net" aria-hidden="true"></canvas>
+          <div id="nodes"></div>
+          <p id="loading">Cargando la simulación…</p>
+        </section>
+
+        <section class="side">
+          <p id="status" class="status" aria-live="polite"></p>
+          <div class="actions">
+            <button id="write" class="primary" type="button" disabled>Escribir un dato</button>
+            <button id="kill" type="button" disabled>Apagar al líder</button>
+            <button id="split" type="button" disabled>Partir la red</button>
+            <button id="repair" type="button" disabled>Reparar todo</button>
+          </div>
+
+          <h2>Qué guarda cada servidor</h2>
+          <div id="logs" class="logs"></div>
+          <p class="legend">
+            <span><i class="cell"></i> Pendiente</span>
+            <span><i class="cell done"></i> Confirmado</span>
+            <span>El color cambia con cada mandato</span>
+          </p>
+
+          <h2>Qué acaba de pasar</h2>
+          <ol id="events" class="events"></ol>
+        </section>
+
+        <div class="time">
+          <button id="pause" type="button" disabled>Pausar</button>
+          <label>Velocidad
+            <select id="speed">
+              <option value="0.4">Lenta</option>
+              <option value="1" selected>Normal</option>
+              <option value="2.5">Rápida</option>
+            </select>
+          </label>
+          <button id="reset" type="button" disabled>Empezar de nuevo</button>
+        </div>
+      </div>
+
+      <section class="notes">
+        <div>
+          <h2>Tres experimentos</h2>
+          <ol class="steps">
+            <li>Apaga al líder. Los demás dejan de oír sus latidos y uno pide votos.</li>
+            <li>Apaga tres servidores y escribe un dato. Queda pendiente: sin mayoría no se confirma nada.</li>
+            <li>Parte la red y escribe. El líder aislado acepta el dato, pero lo descarta al repararla. Lo confirmado sobrevive.</li>
+          </ol>
+        </div>
+        <div>
+          <h2>Cómo está hecho</h2>
+          <p>Es el algoritmo Raft, el mismo que usan etcd y Consul, escrito en Go sin dependencias y compilado a WebAssembly. Las pruebas recorren 3.000 escenarios con caídas y cortes al azar, y comprueban que nunca haya dos líderes en un mandato ni se pierda un dato confirmado.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer><div class="wrap">Hecho por <a href="https://luchoagn.com">Luis Garcia</a></div></footer>
+  </body>
+</html>

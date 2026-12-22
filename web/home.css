@@ -1,0 +1,17 @@
+main { padding-block: clamp(2rem, 8vh, 6rem); }
+
+.lab {
+  display: block;
+  max-width: 640px;
+  margin-top: 2.5rem;
+  padding: 1.6rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  text-decoration: none;
+  transition: border-color 0.2s;
+}
+
+.lab:hover { border-color: var(--accent); }
+.lab p { margin-block: 0.4rem 1rem; color: var(--muted); }
+.lab span { color: var(--accent); font-size: 0.95rem; }

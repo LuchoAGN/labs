@@ -1,0 +1,159 @@
+:root {
+  --follower: #8fb4ff;
+  --candidate: #d08bff;
+  --off: #7b85a1;
+}
+
+.lab {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 1.25rem 2rem;
+  margin-top: 2rem;
+}
+
+.stage {
+  position: relative;
+  align-self: start;
+  aspect-ratio: 1 / 0.94;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: radial-gradient(circle at 50% 50%, #1a2038, var(--surface) 70%);
+  overflow: hidden;
+}
+
+canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+#loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+  text-align: center;
+  color: var(--muted);
+}
+
+.node {
+  --tone: var(--follower);
+  position: absolute;
+  width: 21%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 2px solid var(--tone);
+  border-radius: 50%;
+  background: #10152a;
+  color: var(--text);
+  font: inherit;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background 0.2s, box-shadow 0.3s;
+}
+
+.node:hover { background: #1c2442; }
+.node b { font-size: clamp(1.1rem, 2.6vw, 1.7rem); font-weight: 750; }
+.node span { color: var(--tone); font-size: clamp(0.7rem, 1.5vw, 0.9rem); font-weight: 600; }
+.node small { color: var(--muted); font-size: clamp(0.65rem, 1.3vw, 0.8rem); }
+
+.node[data-role="candidate"] { --tone: var(--candidate); }
+.node[data-role="leader"] {
+  --tone: var(--accent);
+  background: #2b2508;
+  box-shadow: 0 0 0 6px rgb(250 204 21 / 0.14), 0 0 46px rgb(250 204 21 / 0.28);
+}
+.node[data-role="off"] { --tone: var(--off); border-style: dashed; background: #0c0f1a; }
+.node[data-role="off"] b { color: var(--off); }
+
+.side { min-width: 0; }
+.side h2 { margin-top: 1.4rem; font-size: 1rem; }
+
+.status {
+  min-height: 4.8em;
+  font-size: 1.12rem;
+  text-wrap: pretty;
+}
+
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+
+.actions button,
+.time button,
+select {
+  min-height: 44px;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-weight: 550;
+  cursor: pointer;
+}
+
+.actions button:hover:not(:disabled),
+.time button:hover:not(:disabled) { border-color: var(--muted); }
+button:disabled { opacity: 0.45; cursor: default; }
+.actions .primary { border-color: var(--accent); background: var(--accent); color: #1a1600; }
+.actions .primary:hover:not(:disabled) { background: #fde047; }
+
+.time {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+  align-self: start;
+}
+.time label { display: flex; align-items: center; gap: 0.5rem; color: var(--muted); }
+
+.logs { display: grid; gap: 0.3rem; margin-top: 0.6rem; }
+.row { display: grid; grid-template-columns: 2.2rem repeat(10, minmax(0, 1fr)); gap: 0.25rem; align-items: center; }
+.row b { font-size: 0.9rem; }
+.row.off { opacity: 0.45; }
+
+.cell {
+  --hue: 215;
+  display: grid;
+  place-items: center;
+  height: 1.8rem;
+  border: 1.5px dashed hsl(var(--hue) 75% 70%);
+  border-radius: 6px;
+  color: hsl(var(--hue) 85% 80%);
+  font-size: 0.85rem;
+  font-style: normal;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.cell.done { border-style: solid; background: hsl(var(--hue) 75% 72%); color: #0b0e1a; }
+.cell.none { border: 1.5px solid #1b2136; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; margin-top: 0.7rem; color: var(--muted); font-size: 0.88rem; }
+.legend span { display: inline-flex; align-items: center; gap: 0.4rem; }
+.legend .cell { width: 1rem; height: 1rem; border-radius: 4px; }
+
+.events { height: 8.2em; margin-top: 0.4rem; overflow: hidden; color: var(--muted); }
+.events li:first-child { color: var(--text); }
+
+.notes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-top: 3.5rem;
+}
+.notes h2 { font-size: 1.3rem; margin-bottom: 0.6rem; }
+.notes p, .notes li { color: var(--muted); }
+.steps { counter-reset: step; display: grid; gap: 0.7rem; }
+.steps li { counter-increment: step; display: grid; grid-template-columns: 1.6rem 1fr; }
+.steps li::before { content: counter(step); color: var(--accent); font-weight: 700; }
+
+@media (max-width: 860px) {
+  .lab, .notes { grid-template-columns: minmax(0, 1fr); }
+  .time { grid-row: 2; }
+  .node { width: 23%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}
